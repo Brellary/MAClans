@@ -1,7 +1,52 @@
 {
-    "MyTask1": {},
-    "MyTask2": {},
-    "MyTask3": {},
+    "MyTask1": {
+        "focus": {
+            "Node.PipelineNode.Starting": {
+                "content": "$focus_task_running",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Succeeded": {
+                "content": "$focus_task_done",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Failed": {
+                "content": "$focus_task_failed",
+                "display": ["log", "modal"]
+            }
+        }
+    },
+    "MyTask2": {
+        "focus": {
+            "Node.PipelineNode.Starting": {
+                "content": "$focus_task_running",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Succeeded": {
+                "content": "$focus_task_done",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Failed": {
+                "content": "$focus_task_failed",
+                "display": ["log", "modal"]
+            }
+        }
+    },
+    "MyTask3": {
+        "focus": {
+            "Node.PipelineNode.Starting": {
+                "content": "$focus_task_running",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Succeeded": {
+                "content": "$focus_task_done",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Failed": {
+                "content": "$focus_task_failed",
+                "display": ["log", "modal"]
+            }
+        }
+    },
     "FindSmallestNumber": {
         "recognition": "Custom",
         "custom_recognition": "find_smallest_number",
@@ -15,6 +60,20 @@
         "custom_action": "click_target",
         "custom_action_param": {
             "target": [10, 20]
+        },
+        "focus": {
+            "Node.PipelineNode.Starting": {
+                "content": "$focus_task_running",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Succeeded": {
+                "content": "$focus_task_done",
+                "display": ["log", "toast"]
+            },
+            "Node.PipelineNode.Failed": {
+                "content": "$focus_task_failed",
+                "display": ["log", "modal"]
+            }
         }
     },
     "RecognizeNumber": {

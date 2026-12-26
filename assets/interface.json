@@ -1,109 +1,415 @@
 {
-    // 本文件主要定义了通用 UI 的行为和显示内容
-    // 可参考文档和示例添加更多您需要的功能
-    // 文档：https://maafw.xyz/docs/3.3-ProjectInterfaceV2
-    // 示例：https://github.com/MaaXYZ/MaaFramework/blob/main/sample/interface.json
+    // Project Interface V2，字段说明见 https://maafw.xyz/docs/3.3-ProjectInterfaceV2
     "interface_version": 2,
-    "name": "MaaXXX",
-    "description": "这是一个使用 MaaFramework 创建的新项目。",
-    "contact": "QQ群: 123456789",
-    "license": "MIT",
-    "welcome": "首次使用！欢迎使用 MAA!",
-    // 填写项目地址和版本号可实现自动更新功能
-    "github": "https://github.com/MaaXYZ/MaaPracticeBoilerplate",
+    "languages": {
+        "zh_cn": "locale/zh_cn.json",
+        "en_us": "locale/en_us.json"
+    },
+    "name": "MAClans",
+    "label": "$project_label",
+    "title": "$project_title",
+    "icon": "resource/image/icons/app.png",
+    "github": "https://github.com/Brellary/MAClans",
     "version": "1.0.0",
-    // Mirror酱为第三方分发服务，新项目默认关闭
-    // 若有需要请联系 Mirror酱 开通，直接自行开启是无法使用的
-    // "mirrorchyan_rid": "MaaXXX",
-    // "mirrorchyan_multiplatform": true,
+    "description": "$project_description",
+    "contact": "$project_contact",
+    "license": "$project_license",
+    "welcome": [
+        "$welcome_main",
+        "$welcome_tips"
+    ],
     "controller": [
         {
             "name": "安卓端",
+            "label": "$controller_adb_label",
+            "description": "$controller_adb_desc",
+            "icon": "resource/image/icons/controller_adb.png",
             "type": "Adb",
-            "display_short_side": 720 // 默认缩放分辨率的短边长度
+            "display_short_side": 720
         },
         {
             "name": "桌面端",
+            "label": "$controller_win32_label",
+            "description": "$controller_win32_desc",
+            "icon": "resource/image/icons/controller_win32.png",
             "type": "Win32",
             "win32": {
                 "class_regex": ".*",
                 "window_regex": "Visual Studio",
                 // 截图及控制方式，请根据项目实际情况修改
                 // 文档: https://maafw.xyz/docs/2.4-ControlMethods
-                "screencap": "PrintWindow", // 截图方式
-                "mouse": "PostMessageWithCursorPos", // 鼠标控制方式
-                "keyboard": "PostMessageWithCursorPos" // 键盘控制方式
+                "screencap": "PrintWindow",
+                "mouse": "PostMessageWithCursorPos",
+                "keyboard": "PostMessageWithCursorPos"
             }
         }
     ],
     "resource": [
         {
             "name": "官服",
+            "label": "$resource_official_label",
+            "description": "$resource_official_desc",
+            "icon": "resource/image/icons/resource_official.png",
             "path": [
                 "./resource"
             ]
         },
         {
             "name": "B 服",
+            "label": "$resource_bili_label",
+            "description": "$resource_bili_desc",
+            "icon": "resource/image/icons/resource_bilibili.png",
             "path": [
                 "./resource"
                 // "./resource_bilibili"
             ]
         }
     ],
-    // 可选的 agent 示例
-    // "agent": {
-    //     "child_exec": "python",
-    //     "child_args": [
-    //         "./agent/main.py"
-    //     ]
-    // },
+    "group": [
+        {
+            "name": "basic",
+            "label": "$group_basic_label",
+            "description": "$group_basic_desc",
+            "icon": "resource/image/icons/group_basic.png",
+            "default_expand": true
+        },
+        {
+            "name": "options",
+            "label": "$group_options_label",
+            "description": "$group_options_desc",
+            "icon": "resource/image/icons/group_options.png",
+            "default_expand": true
+        },
+        {
+            "name": "advanced",
+            "label": "$group_advanced_label",
+            "description": "$group_advanced_desc",
+            "icon": "resource/image/icons/group_advanced.png",
+            "default_expand": true
+        }
+    ],
     "task": [
         {
             "name": "普通任务",
-            "entry": "MyTask1"
+            "label": "$task_my1_label",
+            "entry": "MyTask1",
+            "default_check": true,
+            "description": "$task_my1_desc",
+            "icon": "resource/image/icons/task_normal.png",
+            "group": [
+                "basic"
+            ]
         },
         {
             "name": "选项任务",
+            "label": "$task_my2_label",
             "entry": "MyTask2",
+            "description": "$task_my2_desc",
+            "icon": "resource/image/icons/task_option.png",
+            "group": [
+                "options"
+            ],
             "option": [
-                "任务选项1"
+                "任务选项1",
+                "功能开关",
+                "识别增强",
+                "超时时间",
+                "快捷键示例"
             ]
         },
         {
             "name": "参数任务",
+            "label": "$task_my3_label",
             "entry": "MyTask3",
+            "description": "$task_my3_desc",
+            "icon": "resource/image/icons/task_param.png",
+            "group": [
+                "options"
+            ],
             "option": [
                 "任务选项1"
             ],
-            "pipeline_override": {}
+            "pipeline_override": {
+                "MyTask3": {
+                    "post_delay": 500
+                }
+            }
         },
         {
             "name": "自定义识别与动作示例",
-            "entry": "FindSmallestNumber"
+            "label": "$task_custom_label",
+            "entry": "FindSmallestNumber",
+            "description": "$task_custom_desc",
+            "icon": "resource/image/icons/task_custom.png",
+            "group": [
+                "advanced"
+            ]
         }
     ],
     "option": {
         "任务选项1": {
             "type": "select",
+            "label": "$option_text_label",
+            "description": "$option_text_desc",
+            "icon": "resource/image/icons/option_select.png",
+            "default_case": "文本1",
             "cases": [
                 {
                     "name": "文本1",
+                    "label": "$case_text1_label",
+                    "description": "$case_text1_desc",
+                    "icon": "resource/image/icons/case_text1.png",
                     "pipeline_override": {
                         "OcrTask": {
-                            "text": "文本1"
+                            "expected": "文本1"
                         }
                     }
                 },
                 {
                     "name": "文本2",
+                    "label": "$case_text2_label",
+                    "description": "$case_text2_desc",
+                    "icon": "resource/image/icons/case_text2.png",
                     "pipeline_override": {
                         "OcrTask": {
-                            "text": "文本2"
+                            "expected": "文本2"
+                        }
+                    }
+                }
+            ]
+        },
+        "功能开关": {
+            "type": "switch",
+            "label": "$option_switch_label",
+            "description": "$option_switch_desc",
+            "icon": "resource/image/icons/option_switch.png",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "$case_enable_label",
+                    "description": "$case_enable_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "$case_disable_label",
+                    "description": "$case_disable_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "识别增强": {
+            "type": "checkbox",
+            "label": "$option_checkbox_label",
+            "description": "$option_checkbox_desc",
+            "icon": "resource/image/icons/option_checkbox.png",
+            "default_case": [
+                "按期望文本排序"
+            ],
+            "min_count": 0,
+            "max_count": 2,
+            "cases": [
+                {
+                    "name": "仅识别不检测",
+                    "label": "$case_onlyrec_label",
+                    "description": "$case_onlyrec_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "only_rec": true
+                        }
+                    }
+                },
+                {
+                    "name": "按期望文本排序",
+                    "label": "$case_order_label",
+                    "description": "$case_order_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "order_by": "Expected"
+                        }
+                    }
+                }
+            ]
+        },
+        "超时时间": {
+            "type": "input",
+            "label": "$option_timeout_label",
+            "description": "$option_timeout_desc",
+            "icon": "resource/image/icons/option_input.png",
+            "inputs": [
+                {
+                    "name": "timeout_ms",
+                    "label": "$input_timeout_label",
+                    "description": "$input_timeout_desc",
+                    "default": "20000",
+                    "pipeline_type": "int",
+                    "verify": "^\\d+$",
+                    "pattern_msg": "$pattern_timeout_msg"
+                }
+            ],
+            "pipeline_override": {
+                "OcrTask": {
+                    "timeout": "{timeout_ms}"
+                }
+            }
+        },
+        "快捷键示例": {
+            "type": "hotkey",
+            "label": "$option_hotkey_label",
+            "description": "$option_hotkey_desc",
+            "icon": "resource/image/icons/option_hotkey.png",
+            "hotkeys": [
+                {
+                    "name": "capture",
+                    "label": "$hotkey_capture_label",
+                    "description": "$hotkey_capture_desc",
+                    "default": "F6"
+                }
+            ]
+        },
+        "OCR 识别阈值": {
+            "type": "select",
+            "label": "$option_threshold_label",
+            "description": "$option_threshold_desc",
+            "icon": "resource/image/icons/option_threshold.png",
+            "default_case": "标准（0.3）",
+            "cases": [
+                {
+                    "name": "宽松（0.1）",
+                    "label": "$case_threshold_loose_label",
+                    "description": "$case_threshold_loose_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "threshold": 0.1
+                        }
+                    }
+                },
+                {
+                    "name": "标准（0.3）",
+                    "label": "$case_threshold_normal_label",
+                    "description": "$case_threshold_normal_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "threshold": 0.3
+                        }
+                    }
+                },
+                {
+                    "name": "严格（0.6）",
+                    "label": "$case_threshold_strict_label",
+                    "description": "$case_threshold_strict_desc",
+                    "pipeline_override": {
+                        "OcrTask": {
+                            "threshold": 0.6
                         }
                     }
                 }
             ]
         }
-    }
+    },
+    "global_option": [
+        "OCR 识别阈值"
+    ],
+    "setting": [
+        {
+            "name": "ocr",
+            "label": "$setting_ocr_label",
+            "description": "$setting_ocr_desc",
+            "icon": "resource/image/icons/setting_ocr.png",
+            "option": [
+                "OCR 识别阈值"
+            ],
+            "default_expand": true
+        }
+    ],
+    "preset": [
+        {
+            "name": "快速开始",
+            "label": "$preset_quick_label",
+            "description": "$preset_quick_desc",
+            "icon": "resource/image/icons/preset_quick.png",
+            "task": [
+                {
+                    "name": "普通任务",
+                    "enabled": true
+                },
+                {
+                    "name": "选项任务",
+                    "enabled": true,
+                    "option": {
+                        "任务选项1": "文本1",
+                        "功能开关": "Yes",
+                        "识别增强": [
+                            "按期望文本排序"
+                        ],
+                        "超时时间": {
+                            "timeout_ms": "20000"
+                        }
+                    }
+                },
+                {
+                    "name": "参数任务",
+                    "enabled": false
+                },
+                {
+                    "name": "自定义识别与动作示例",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "name": "完整示例",
+            "label": "$preset_full_label",
+            "description": "$preset_full_desc",
+            "icon": "resource/image/icons/preset_full.png",
+            "task": [
+                {
+                    "name": "普通任务",
+                    "enabled": true
+                },
+                {
+                    "name": "选项任务",
+                    "enabled": true,
+                    "option": {
+                        "任务选项1": "文本2",
+                        "功能开关": "Yes",
+                        "识别增强": [
+                            "仅识别不检测",
+                            "按期望文本排序"
+                        ],
+                        "超时时间": {
+                            "timeout_ms": "30000"
+                        }
+                    }
+                },
+                {
+                    "name": "参数任务",
+                    "enabled": true,
+                    "option": {
+                        "任务选项1": "文本2"
+                    }
+                },
+                {
+                    "name": "自定义识别与动作示例",
+                    "enabled": true
+                }
+            ]
+        }
+    ]
+    // 可选的 agent 示例：启用下方配置后，自定义识别与动作才会生效（需要安装 Python 与 MaaFw）
+    // "agent": {
+    //     "child_exec": "python",
+    //     "child_args": [
+    //         "./agent/main.py"
+    //     ]
+    // }
 }

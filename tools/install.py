@@ -71,6 +71,16 @@ def install_resource():
         jsonc.dump(interface, f, ensure_ascii=False, indent=4)
 
 
+def install_locale():
+    locale_dir = working_dir / "assets" / "locale"
+    if locale_dir.exists():
+        shutil.copytree(
+            locale_dir,
+            install_path / "locale",
+            dirs_exist_ok=True,
+        )
+
+
 def install_chores():
     shutil.copy2(
         working_dir / "README.md",
@@ -94,6 +104,7 @@ if __name__ == "__main__":
     if os_name != "android":
         install_deps()
     install_resource()
+    install_locale()
     install_chores()
     install_agent()
 
