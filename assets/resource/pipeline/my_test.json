@@ -1,0 +1,20 @@
+{
+    "点击设置": {
+        "recognition": "OCR",
+        "expected": "游戏中心",
+        "action": "Click",
+        "next": ["向上滑动列表"]
+    },
+
+    "向上滑动列表": {
+        "action": "Swipe",
+        "begin": [640, 550, 1, 1],
+        "end": [640, 200, 1, 1],
+        "duration": 500,
+        "post_delay": 1000,
+        "next": ["任务结束"]
+    },
+    "任务结束": {
+        "action": "StopTask"
+    }
+}
